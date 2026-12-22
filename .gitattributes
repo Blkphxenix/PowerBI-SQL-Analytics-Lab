@@ -1,0 +1,12 @@
+# Normalize text line endings
+* text=auto eol=lf
+*.ps1 text eol=crlf
+
+# Highlight SQL / T-SQL as primary repository language on GitHub
+*.sql linguist-detectable=true linguist-language=TSQL
+*.dax linguist-detectable=true
+*.pq linguist-detectable=true
+
+# Treat verification & plot helper scripts as auxiliary tooling in language stats
+*.py linguist-vendored=true
+*.ps1 linguist-vendored=true

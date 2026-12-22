@@ -1,0 +1,35 @@
+// ============================================================================
+// PowerBI-SQL-Analytics-Lab | Shared DAX Reference Patterns
+// File: shared/dax/00_time_intelligence_patterns.dax
+// Prerequisite: Mark 'dim_date'[full_date] as the official Date Table.
+// ============================================================================
+
+// --- [01. Time Intelligence Core] ---
+
+KPI YTD =
+TOTALYTD ( [Primary KPI], 'dim_date'[full_date] )
+
+KPI Prior Month (PM) =
+CALCULATE (
+    [Primary KPI],
+    DATEADD ( 'dim_date'[full_date], -1, MONTH )
+)
+
+KPI MoM Variance $ =
+VAR CurrentVal = [Primary KPI]
+VAR PriorVal = [KPI Prior Month (PM)]
+RETURN
+    IF ( NOT ISBLANK ( CurrentVal ) && NOT ISBLANK ( PriorVal ), CurrentVal - PriorVal )
+
+KPI MoM Variance % =
+DIVIDE ( [KPI MoM Variance $], ABS ( [KPI Prior Month (PM)] ) )
+
+KPI Rolling 3M Avg =
+VAR LastVisibleDate = MAX ( 'dim_date'[full_date] )
+VAR WindowDates =
+    DATESINPERIOD ( 'dim_date'[full_date], LastVisibleDate, -3, MONTH )
+RETURN
+    CALCULATE (
+        DIVIDE ( [Primary KPI], DISTINCTCOUNT ( 'dim_date'[year_month] ) ),
+        WindowDates
+    )
