@@ -7,7 +7,7 @@
 ![Power Query](https://img.shields.io/badge/Power%20Query-M%20ETL-181717?style=flat)
 ![License](https://img.shields.io/badge/license-MIT-E60012?style=flat)
 
-Repositorio práctico de **Business Intelligence, Modelado Dimensional (*Star Schema*), `DAX`, Power Query (`M`) y `T-SQL`** desarrollado por **Julián E. De La Cruz (`@Blkphxenix`)** como parte de mi formación en Analítica y Ciencia de Datos en **ITLA**.
+Repositorio práctico de **Business Intelligence, Modelado Dimensional (*Star Schema*), `DAX`, Power Query (`M`) y `T-SQL`** desarrollado por **Julián E. De La Cruz (`@Blkphxenix`)**, egresado de Analítica y Ciencia de Datos (**ITLA**).
 
 Este repositorio separa claramente **los casos terminados listos para revisar hoy** de la **cola semanal en desarrollo**.
 

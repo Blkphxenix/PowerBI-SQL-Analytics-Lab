@@ -7,7 +7,7 @@
 ![Power Query](https://img.shields.io/badge/Power%20Query-M%20ETL-181717?style=flat)
 ![License](https://img.shields.io/badge/license-MIT-E60012?style=flat)
 
-Hands-on **Business Intelligence, Dimensional Modeling (*Star Schema*), `DAX`, Power Query (`M`), and `T-SQL`** repository built by **Julián E. De La Cruz (`@Blkphxenix`)** while studying Data Analytics & Data Science at **ITLA**.
+Hands-on **Business Intelligence, Dimensional Modeling (*Star Schema*), `DAX`, Power Query (`M`), and `T-SQL`** repository built by **Julián E. De La Cruz (`@Blkphxenix`)**, Data Analytics & Data Science graduate (**ITLA**).
 
 This repository separates **completed models you can inspect and run today** from the **upcoming weekly practice queue**.
 
