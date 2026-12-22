@@ -5,7 +5,9 @@
 ![Track](https://img.shields.io/badge/Power%20BI-Star%20Schema%20%7C%20DAX-E60012?style=flat&logo=powerbi&logoColor=white)
 ![SQL](https://img.shields.io/badge/T--SQL-CTEs%20%7C%20Window%20Functions-336791?style=flat)
 ![ETL](https://img.shields.io/badge/Power%20Query-M%20Loader-181717?style=flat)
-![Sample](https://img.shields.io/badge/sample-1%2C080%20order%20lines%20%7C%205%20dimensions-181717?style=flat)
+![Sample](https://img.shields.io/badge/sample-1%2C080%20simulated%20lines%20%7C%205%20dimensions-181717?style=flat)
+
+> **Data & Methodology:** This case study uses a synthetically generated dataset (`seed = 20261221` in [`verify_bi_model.py`](./verify_bi_model.py)) designed to simulate omnichannel retail operations in a controlled environment for practicing Star Schema design, T-SQL window functions, Power Query (`M`), and DAX measure reconciliation. Synthetic figures are not presented as actual company records.
 
 ## Problem Context
 
@@ -111,4 +113,28 @@ Out of **`$462,598.00`** in gross list sales, promotional markdowns deducted **`
 
 ```bash
 python projects/01-omnichannel-retail-margin-star-schema/verify_bi_model.py
+```
+
+**Verified Reproducible Console Output:**
+
+```json
+{
+  "order_lines": 1080,
+  "distinct_orders": 829,
+  "total_units": 2137,
+  "gross_sales_usd": 462598.0,
+  "promo_discount_usd": 67132.2,
+  "discount_depth_pct": 14.51,
+  "return_refund_usd": 29959.7,
+  "line_return_rate_pct": 8.89,
+  "net_sales_usd": 365506.1,
+  "cogs_usd": 215468.17,
+  "gross_margin_usd": 150037.93,
+  "gross_margin_pct": 41.05,
+  "fulfillment_cost_usd": 25718.23,
+  "contribution_margin_usd": 124319.7,
+  "contribution_margin_pct": 34.01
+}
+Total Promo Unit Margin Erosion ($): 72056.95
+Total Store Operating Profit ($): 25619.7
 ```

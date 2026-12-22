@@ -9,15 +9,17 @@
 
 Repositorio práctico de **Business Intelligence, Modelado Dimensional (*Star Schema*), `DAX`, Power Query (`M`) y `T-SQL`** desarrollado por **Julián E. De La Cruz (`@Blkphxenix`)**, egresado de Analítica y Ciencia de Datos (**ITLA**).
 
-Este repositorio separa claramente **los casos terminados listos para revisar hoy** de la **cola semanal en desarrollo**.
+Este repositorio reúne ejercicios prácticos de modelado dimensional y SQL analítico. Cada caso utiliza un **dataset sintético controlado y reproducible por semilla** para simular escenarios operativos realistas y conciliar cada indicador entre `T-SQL`, `Power Query (M)` y `DAX` (los datos sintéticos no representan registros reales de empresas).
 
 ---
 
 ## 1. Casos de Estudio Terminados — [`projects/`](./projects/)
 
-| # | Caso de Estudio | Dominio | Entregables | Hallazgo Principal |
+| # | Caso de Estudio | Dominio | Entregables | Resultado del Escenario Simulado |
 | :-: | :--- | :--- | :--- | :--- |
-| **01** | **[Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.es.md)** | `Retail & E-Commerce` | `T-SQL DDL & Window Queries` · `6 CSVs Star Schema` · `Power Query .pq` · `DAX .dax` | `34.01%` de margen de contribución sobre `$365.5K` netos; descuentos del `30%–40%` causan el `72.84%` de la erosión unitaria y `3P Marketplace` cae a `7.95%` MC vs `40.68%` en `BOPIS`. |
+| **01** | **[Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.es.md)** | `Retail & E-Commerce` | `T-SQL DDL & Window Queries` · `6 CSVs Star Schema` · `Power Query .pq` · `DAX .dax` | Simulación de `1,080` líneas retail (`34.01%` MC sobre `$365.5K` netos): modela cómo los descuentos apilados del `30%–40%` concentran el `72.84%` de la erosión unitaria y `3P Marketplace` comprime el MC a `7.95%` frente a `40.68%` en `BOPIS`. |
+
+> **Desarrollo incremental:** Los próximos casos de práctica se incorporan progresivamente desde [`ROADMAP.md`](./ROADMAP.md) una vez validados.
 
 ---
 
@@ -26,19 +28,6 @@ Este repositorio separa claramente **los casos terminados listos para revisar ho
 ![Erosión Promocional y Márgenes por Canal](./projects/01-omnichannel-retail-margin-star-schema/plots/01_promo_erosion_and_channel_margins.png)
 
 ![Cuartiles de Utilidad Operativa por Tienda y Tendencia Mensual](./projects/01-omnichannel-retail-margin-star-schema/plots/02_store_profit_quartiles_and_monthly_trend.png)
-
----
-
-## 3. En Desarrollo / Planificados ([`ROADMAP.md`](./ROADMAP.md))
-
-Los siguientes 6 casos de práctica SQL + Power BI se van construyendo de a 1 por semana para revisar y validar cada modelo por separado:
-
-- [ ] **02 — Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning** *(Siguiente en cola)*
-- [ ] **03 — Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement** *(Planificado)*
-- [ ] **04 — Manufacturing Plant OEE, Scrap Variance & Supplier OTIF Scorecard** *(Planificado)*
-- [ ] **05 — B2B Telecom ARR Waterfall Bridge, Net Dollar Retention & Cohort Churn** *(Planificado)*
-- [ ] **06 — Regional 3PL Fleet Utilization, On-Time Delivery SLA & Cost-per-Mile** *(Planificado)*
-- [ ] **07 — Corporate FP&A Consolidated P&L, Budget vs. Actual & Cash Conversion** *(Planificado)*
 
 ---
 

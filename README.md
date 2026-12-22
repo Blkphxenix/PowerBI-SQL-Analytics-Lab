@@ -9,15 +9,17 @@
 
 Hands-on **Business Intelligence, Dimensional Modeling (*Star Schema*), `DAX`, Power Query (`M`), and `T-SQL`** repository built by **Julián E. De La Cruz (`@Blkphxenix`)**, Data Analytics & Data Science graduate (**ITLA**).
 
-This repository separates **completed models you can inspect and run today** from the **upcoming weekly practice queue**.
+This repository contains end-to-end dimensional modeling and analytical SQL exercises. Each case study uses a **controlled, seed-reproducible synthetic dataset** designed to simulate realistic business operations and reconcile every KPI across `T-SQL`, `Power Query (M)`, and `DAX` (synthetic data is not presented as actual company records).
 
 ---
 
 ## 1. Completed Case Studies — [`projects/`](./projects/)
 
-| # | Case Study | Domain | Artifacts Included | Key Finding |
+| # | Case Study | Domain | Artifacts Included | Simulated Scenario Takeaway |
 | :-: | :--- | :--- | :--- | :--- |
-| **01** | **[Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.md)** | `Retail & E-Commerce` | `T-SQL DDL & Window Queries` · `6 Star Schema CSVs` · `Power Query .pq` · `DAX .dax` | `34.01%` contribution margin on `$365.5K` net sales; stacked `30%–40%` promos cause `72.84%` of unit margin erosion, while `3P Marketplace` nets just `7.95%` CM vs `40.68%` on `BOPIS`. |
+| **01** | **[Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.md)** | `Retail & E-Commerce` | `T-SQL DDL & Window Queries` · `6 Star Schema CSVs` · `Power Query .pq` · `DAX .dax` | Simulated `1,080`-line retail model (`34.01%` CM on `$365.5K` net sales): modeled how stacked `30%–40%` promos drive `72.84%` of unit margin erosion and `3P Marketplace` fees compress CM to `7.95%` vs `40.68%` on `BOPIS`. |
+
+> **Active Development:** New SQL + Power BI case studies are added incrementally from [`ROADMAP.md`](./ROADMAP.md) once validated.
 
 ---
 
@@ -26,19 +28,6 @@ This repository separates **completed models you can inspect and run today** fro
 ![Case 01 Promotional Erosion and Channel Margins](./projects/01-omnichannel-retail-margin-star-schema/plots/01_promo_erosion_and_channel_margins.png)
 
 ![Case 01 Store Operating Profit Quartiles and Monthly Trend](./projects/01-omnichannel-retail-margin-star-schema/plots/02_store_profit_quartiles_and_monthly_trend.png)
-
----
-
-## 3. Planned / In-Development Queue ([`ROADMAP.md`](./ROADMAP.md))
-
-These remaining 6 SQL + Power BI practice cases are queued on a weekly build schedule (1 case per week) so each model can be reviewed and tested individually:
-
-- [ ] **02 — Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning** *(Next in Queue)*
-- [ ] **03 — Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement** *(Planned)*
-- [ ] **04 — Manufacturing Plant OEE, Scrap Variance & Supplier OTIF Scorecard** *(Planned)*
-- [ ] **05 — B2B Telecom ARR Waterfall Bridge, Net Dollar Retention & Cohort Churn** *(Planned)*
-- [ ] **06 — Regional 3PL Fleet Utilization, On-Time Delivery SLA & Cost-per-Mile** *(Planned)*
-- [ ] **07 — Corporate FP&A Consolidated P&L, Budget vs. Actual & Cash Conversion** *(Planned)*
 
 ---
 
