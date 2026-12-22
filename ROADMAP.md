@@ -4,7 +4,7 @@ Structured portfolio of **7 end-to-end Business Intelligence & Analytical SQL en
 
 ## Project Queue
 
-- [ ] **Project 01 — Omnichannel Retail Margin, Promo Erosion & Store Performance (`projects/01-omnichannel-retail-margin-star-schema`)**
+- [x] **Project 01 — Omnichannel Retail Margin, Promo Erosion & Store Performance (`projects/01-omnichannel-retail-margin-star-schema`)** *(Completed: 2026-12-21)*
   - **Star Schema:** `dim_date`, `dim_store`, `dim_product`, `dim_channel`, `dim_promotion` → `fact_retail_sales` (`900–1,200` order lines).
   - **SQL Analytics:** Gross-to-Net margin bridge, promotional cannibalization (`discount_depth` vs. baseline margin), store quartile ranking (`NTILE(4)`), and `LAG()` MoM comps.
   - **Power Query & DAX:** Parameterized `.pq` loader + DAX measures (`Gross Margin %`, `Promo Margin Erosion $`, `Same-Store Sales YoY/MoM %`, `ABC SKU Pareto Share %`).

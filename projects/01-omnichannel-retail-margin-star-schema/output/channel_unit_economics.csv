@@ -1,0 +1,5 @@
+channel_code,channel_name,channel_group,order_lines,units_sold,gross_sales_usd,promo_discount_usd,return_refund_usd,return_rate_pct,net_sales_usd,net_sales_share_pct,fulfillment_cost_usd,contribution_margin_usd,contribution_margin_pct
+CHN-POS,In-Store POS,Physical,430,827,185494.0,24874.72,7385.97,5.35,153233.31,41.92,2698.59,61757.46,40.3
+CHN-WEB,Direct Web & App,Digital_Owned,284,569,120692.0,16797.26,8248.15,8.1,95646.59,26.17,8430.45,31493.26,32.93
+CHN-BOPIS,Buy Online Pick Up In-Store,Omnichannel,186,383,78198.0,9270.71,2331.86,4.3,66595.43,18.22,2255.48,27089.06,40.68
+CHN-MKT,3P Marketplace,Third_Party,180,358,78214.0,16189.51,11993.72,23.33,50030.77,13.69,12333.71,3979.92,7.95

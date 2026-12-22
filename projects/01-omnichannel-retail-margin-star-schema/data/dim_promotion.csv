@@ -1,0 +1,6 @@
+promo_key,promo_code,promo_name,promo_mechanic,planned_depth_rate,is_discounted
+1,PRM-NONE,Full-Price Everyday,No_Promo,0.0,0
+2,PRM-VIP10,Loyalty Tier 10% Member,Loyalty_Tier,0.1,1
+3,PRM-BND15,Workspace Bundle 15%,Cross_Sell_Bundle,0.15,1
+4,PRM-FLS30,Flash Clearance 30%,Flash_Markdown,0.3,1
+5,PRM-CPN40,Stacked Influencer 40%,Deep_Coupon,0.4,1

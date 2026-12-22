@@ -1,0 +1,9 @@
+store_code,store_name,region,store_format,order_lines,net_sales_usd,sales_per_sqft_usd,discount_depth_pct,contribution_margin_usd,contribution_margin_pct,allocated_rent_usd,store_operating_profit_usd,profit_quartile
+STR-04,Santiago Cibao Hub,North,Flagship,159,60255.05,10.21,13.97,21969.83,36.46,12300.0,9669.83,1
+STR-02,SDQ BlueMall Anchor,Metro,Mall_Anchor,167,57398.26,10.63,10.47,22667.1,39.49,14100.0,8567.1,1
+STR-01,SDQ Agora Flagship,Metro,Flagship,204,66928.46,9.84,14.07,23874.68,35.67,15900.0,7974.68,2
+STR-06,San Isidro E-Fulfillment,Metro,Dark_Store,161,56302.52,7.51,14.13,16647.57,29.57,10500.0,6147.57,2
+STR-05,Punta Cana Resort Plaza,East,Mall_Anchor,137,46271.91,9.64,12.85,16378.29,35.4,12600.0,3778.29,3
+STR-03,Piantini Urban Express,Metro,Urban_Express,107,33800.83,13.0,14.41,11444.21,33.86,8700.0,2744.21,3
+STR-07,La Romana Coastal Outlet,East,Urban_Express,65,20587.01,6.06,21.82,6091.44,29.59,11700.0,-5608.56,4
+STR-08,Puerto Plata Harbor Mall,North,Mall_Anchor,80,23962.06,5.21,21.83,5246.58,21.9,12900.0,-7653.42,4

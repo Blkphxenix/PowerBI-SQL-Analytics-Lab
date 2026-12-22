@@ -1,0 +1,172 @@
+// =============================================================================
+// Project 01: Omnichannel Retail Margin, Promo Erosion & Store Performance BI
+// File:       dax/kpi_measures.dax
+// Model:      Star Schema (dim_date, dim_store, dim_product, dim_channel,
+//             dim_promotion -> fact_retail_sales)
+// Setup:      Mark 'dim_date'[full_date] as Official Date Table.
+// =============================================================================
+
+
+// =============================================================================
+// Display Folder: 01. Base Totals
+// =============================================================================
+
+Order Lines =
+COUNTROWS ( 'fact_retail_sales' )
+
+Distinct Orders =
+DISTINCTCOUNT ( 'fact_retail_sales'[order_id] )
+
+Units Sold =
+SUM ( 'fact_retail_sales'[units_sold] )
+
+Gross Sales $ =
+SUM ( 'fact_retail_sales'[gross_sales_usd] )
+
+Promo Discount $ =
+SUM ( 'fact_retail_sales'[promo_discount_usd] )
+
+Return Refund $ =
+SUM ( 'fact_retail_sales'[return_refund_usd] )
+
+Net Sales $ =
+SUM ( 'fact_retail_sales'[net_sales_usd] )
+
+COGS $ =
+SUM ( 'fact_retail_sales'[cogs_usd] )
+
+Fulfillment Cost $ =
+SUM ( 'fact_retail_sales'[fulfillment_cost_usd] )
+
+Gross Margin $ =
+[Net Sales $] - [COGS $]
+
+Contribution Margin $ =
+SUM ( 'fact_retail_sales'[contribution_margin_usd] )
+
+
+// =============================================================================
+// Display Folder: 02. Ratios, Promo Erosion & Store Profitability
+// =============================================================================
+
+Gross Margin % =
+DIVIDE ( [Gross Margin $], [Net Sales $] )
+
+Contribution Margin % =
+DIVIDE ( [Contribution Margin $], [Net Sales $] )
+
+Realized Discount Depth % =
+DIVIDE ( [Promo Discount $], [Gross Sales $] )
+
+Line Return Rate % =
+DIVIDE (
+    CALCULATE ( [Order Lines], 'fact_retail_sales'[is_returned] = 1 ),
+    [Order Lines]
+)
+
+CM per Unit $ =
+DIVIDE ( [Contribution Margin $], [Units Sold] )
+
+Full-Price Baseline CM per Unit $ =
+CALCULATE (
+    [CM per Unit $],
+    REMOVEFILTERS ( 'dim_promotion' ),
+    'dim_promotion'[promo_code] = "PRM-NONE"
+)
+
+Promo Unit Margin Erosion $ =
+VAR BaselineUnitCM = [Full-Price Baseline CM per Unit $]
+RETURN
+    SUMX (
+        FILTER (
+            VALUES ( 'dim_promotion'[promo_key] ),
+            CALCULATE ( MAX ( 'dim_promotion'[is_discounted] ) ) = 1
+        ),
+        VAR PromoUnits = [Units Sold]
+        VAR PromoUnitCM = [CM per Unit $]
+        RETURN
+            ( BaselineUnitCM - PromoUnitCM ) * PromoUnits
+    )
+
+Allocated Store Rent $ =
+VAR VisibleMonths = DISTINCTCOUNT ( 'dim_date'[year_month] )
+RETURN
+    SUMX (
+        VALUES ( 'dim_store'[store_key] ),
+        CALCULATE ( MAX ( 'dim_store'[monthly_rent_usd] ) ) * VisibleMonths
+    )
+
+Store Operating Profit $ =
+[Contribution Margin $] - [Allocated Store Rent $]
+
+Sales per SqFt $ =
+DIVIDE ( [Net Sales $], SUM ( 'dim_store'[sqft_area] ) )
+
+
+// =============================================================================
+// Display Folder: 03. Time Intelligence
+// =============================================================================
+
+Net Sales YTD $ =
+TOTALYTD ( [Net Sales $], 'dim_date'[full_date] )
+
+Net Sales Prior Month $ =
+CALCULATE (
+    [Net Sales $],
+    DATEADD ( 'dim_date'[full_date], -1, MONTH )
+)
+
+Net Sales MoM % =
+VAR Curr = [Net Sales $]
+VAR Prev = [Net Sales Prior Month $]
+RETURN
+    IF (
+        NOT ISBLANK ( Curr ) && NOT ISBLANK ( Prev ),
+        DIVIDE ( Curr - Prev, Prev )
+    )
+
+Net Sales Rolling 3M Avg $ =
+VAR LastVisibleDate = MAX ( 'dim_date'[full_date] )
+VAR Window3M =
+    DATESINPERIOD ( 'dim_date'[full_date], LastVisibleDate, -3, MONTH )
+RETURN
+    CALCULATE (
+        DIVIDE ( [Net Sales $], DISTINCTCOUNT ( 'dim_date'[year_month] ) ),
+        Window3M
+    )
+
+
+// =============================================================================
+// Display Folder: 04. Pareto Share & Dynamic Formatting
+// =============================================================================
+
+Channel Net Sales Share % =
+DIVIDE (
+    [Net Sales $],
+    CALCULATE ( [Net Sales $], REMOVEFILTERS ( 'dim_channel' ) )
+)
+
+Cumulative SKU Margin Share % =
+VAR CurrentSKUMargin = [Contribution Margin $]
+VAR AllSelectedProducts =
+    ALLSELECTED ( 'dim_product' )
+VAR CumulativeMargin =
+    SUMX (
+        FILTER (
+            AllSelectedProducts,
+            [Contribution Margin $] >= CurrentSKUMargin
+        ),
+        [Contribution Margin $]
+    )
+VAR TotalMargin =
+    CALCULATE ( [Contribution Margin $], AllSelectedProducts )
+RETURN
+    DIVIDE ( CumulativeMargin, TotalMargin )
+
+Operating Profit Status Color =
+SWITCH (
+    TRUE (),
+    [Store Operating Profit $] < 0, "#DC2626",
+    [Contribution Margin %] < 0.25, "#D97706",
+    "#0F172A"
+)

@@ -25,7 +25,7 @@ See [`ROADMAP.md`](./ROADMAP.md) for full architectural specifications and build
 
 | # | Case Study | Domain | Core SQL & BI Focus | Status |
 | :-: | :--- | :--- | :--- | :---: |
-| **01** | Omnichannel Retail Margin, Promo Erosion & Store Performance | `Retail & E-Commerce` | `Star Schema` · `Price-Volume-Mix DAX` · `SQL Window Functions` | `Planned` |
+| **01** | [Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.md) | `Retail & E-Commerce` | `Star Schema` · `DAX` · `T-SQL` · `Power Query` | **Completed** (`34.01%` CM on `$365.5K` net sales; deep promos cause `72.84%` of `$72.1K` unit erosion; `3P Marketplace` drops to `7.95%` CM vs `40.68%` `BOPIS`) |
 | **02** | Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning | `Banking & Credit` | `Cohort Vintage SQL` · `Delinquency Buckets` · `DAX Risk KPIs` | `Planned` |
 | **03** | Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement | `Healthcare BI` | `Star Schema` · `ALOS & Bed Occupancy DAX` · `Claims SQL` | `Planned` |
 | **04** | Manufacturing Plant OEE, Scrap Variance & Supplier OTIF Scorecard | `Operations & Supply Chain` | `Multi-Fact Constellation` · `OEE DAX` · `Pareto SQL` | `Planned` |

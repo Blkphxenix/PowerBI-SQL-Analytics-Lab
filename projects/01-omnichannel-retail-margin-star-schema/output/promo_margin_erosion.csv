@@ -1,0 +1,6 @@
+promo_code,promo_name,promo_mechanic,order_lines,units_sold,gross_sales_usd,promo_discount_usd,realized_discount_pct,net_sales_usd,contribution_margin_usd,contribution_margin_pct,cm_per_unit_usd,unit_margin_erosion_vs_fullprice_usd
+PRM-NONE,Full-Price Everyday,No_Promo,423,797,172692.0,0.0,0.0,165221.0,73239.21,44.33,91.89,0.0
+PRM-VIP10,Loyalty Tier 10% Member,Loyalty_Tier,168,311,70198.0,7287.46,10.38,57783.86,20900.85,36.17,67.21,7678.06
+PRM-BND15,Workspace Bundle 15%,Cross_Sell_Bundle,180,378,81861.0,12557.76,15.34,66543.88,22846.31,34.33,60.44,11889.48
+PRM-FLS30,Flash Clearance 30%,Flash_Markdown,187,399,82505.0,25038.17,30.35,49681.38,7697.9,15.49,19.29,28967.65
+PRM-CPN40,Stacked Influencer 40%,Deep_Coupon,122,252,55342.0,22248.81,40.2,26275.98,-364.57,-1.39,-1.45,23521.76

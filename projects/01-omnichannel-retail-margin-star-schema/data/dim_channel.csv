@@ -1,0 +1,5 @@
+channel_key,channel_code,channel_name,channel_group,fulfillment_fee_rate
+1,CHN-POS,In-Store POS,Physical,0.015
+2,CHN-WEB,Direct Web & App,Digital_Owned,0.068
+3,CHN-BOPIS,Buy Online Pick Up In-Store,Omnichannel,0.028
+4,CHN-MKT,3P Marketplace,Third_Party,0.185

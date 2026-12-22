@@ -25,7 +25,7 @@ Consulta [`ROADMAP.md`](./ROADMAP.md) para ver el detalle arquitectónico y el e
 
 | # | Caso de Estudio | Dominio | Enfoque SQL & BI | Estado |
 | :-: | :--- | :--- | :--- | :---: |
-| **01** | Omnichannel Retail Margin, Promo Erosion & Store Performance | `Retail & E-Commerce` | `Star Schema` · `Price-Volume-Mix DAX` · `SQL Window Functions` | `Pendiente` |
+| **01** | [Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.es.md) | `Retail & E-Commerce` | `Star Schema` · `DAX` · `T-SQL` · `Power Query` | **Completado** (`34.01%` MC sobre `$365.5K` netos; promos `30%–40%` concentran `72.84%` de `$72.1K` de erosión; `3P Marketplace` cae a `7.95%` MC vs `40.68%` `BOPIS`) |
 | **02** | Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning | `Banca & Crédito` | `Cohort Vintage SQL` · `Tramos de Mora` · `DAX Risk KPIs` | `Pendiente` |
 | **03** | Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement | `Salud / Healthcare BI` | `Star Schema` · `ALOS & Ocupación DAX` · `Claims SQL` | `Pendiente` |
 | **04** | Manufacturing Plant OEE, Scrap Variance & Supplier OTIF Scorecard | `Manufactura & Supply Chain` | `Constelación de Hechos` · `OEE DAX` · `Pareto SQL` | `Pendiente` |

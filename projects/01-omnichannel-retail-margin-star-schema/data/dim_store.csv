@@ -1,0 +1,9 @@
+store_key,store_code,store_name,region,store_format,sqft_area,monthly_rent_usd
+1,STR-01,SDQ Agora Flagship,Metro,Flagship,6800,2650.0
+2,STR-02,SDQ BlueMall Anchor,Metro,Mall_Anchor,5400,2350.0
+3,STR-03,Piantini Urban Express,Metro,Urban_Express,2600,1450.0
+4,STR-04,Santiago Cibao Hub,North,Flagship,5900,2050.0
+5,STR-05,Punta Cana Resort Plaza,East,Mall_Anchor,4800,2100.0
+6,STR-06,San Isidro E-Fulfillment,Metro,Dark_Store,7500,1750.0
+7,STR-07,La Romana Coastal Outlet,East,Urban_Express,3400,1950.0
+8,STR-08,Puerto Plata Harbor Mall,North,Mall_Anchor,4600,2150.0
