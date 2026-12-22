@@ -87,6 +87,14 @@ Out of **`$462,598.00`** in gross list sales, promotional markdowns deducted **`
 
 ---
 
+## Technical Challenges Encountered & How I Fixed Them
+
+1. **Multi-month store rent allocation fan-out:** Joining monthly store rent (`dim_store[monthly_rent_usd]`) directly onto the order-line fact table (`1,080` rows) over-counted fixed rent every time a store logged multiple orders in the same month. Fixed in both SQL (cross-joining `COUNT(DISTINCT year_month)` inside a store-grain CTE before subtracting rent) and DAX (`SUMX(VALUES('dim_store'[store_key]), MAX('dim_store'[monthly_rent_usd]) * DISTINCTCOUNT('dim_date'[year_month]))`).
+2. **Weighted vs. simple-average discount depth:** Taking a plain `AVERAGE` of promo depth rates understated the dollar impact of `30%–40%` promotions on higher-ticket `Workspace` items (`$320–$540`). Switching to `DIVIDE([Promo Discount $], [Gross Sales $])` aligned the SQL and DAX figures at `14.51%`.
+3. **SQLite vs. T-SQL `ORDER BY` alias scope:** During automated SQLite verification of Query 2, `ORDER BY a.contribution_margin_pct` failed because `contribution_margin_pct` was defined in the outer `SELECT` list while the CTE exposed `cm_pct`. Referencing `a.cm_pct` made the query run identically in both SQL Server and SQLite.
+
+---
+
 ## Operational Recommendations
 
 1. **Eliminate coupon stacking (`PRM-CPN40`) and restrict `3P Marketplace` assortment:** Enforce promo-engine mutual exclusion preventing influencer codes above `20%` off and remove low-margin SKUs from `CHN-MKT` (`7.95%` CM%), steering digital traffic toward **`BOPIS`** (`40.68%` CM%) and owned web (`32.93%` CM%).

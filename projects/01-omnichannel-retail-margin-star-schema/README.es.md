@@ -87,6 +87,14 @@ Sobre **`$462,598.00`** en ventas brutas a precio de lista, los descuentos promo
 
 ---
 
+## Problemas Técnicos Encontrados y Cómo los Resolví
+
+1. **Multiplicación indebida (*fan-out*) de la renta fija por tienda:** Cruzar `dim_store[monthly_rent_usd]` directamente al grano de línea de pedido (`1,080` filas) duplicaba la renta fija cada vez que una tienda registraba varias ventas en el mismo mes. Lo resolví calculando los meses activos (`COUNT(DISTINCT year_month)`) en un `CTE` al grano de tienda en SQL, y usando `SUMX(VALUES('dim_store'[store_key]), MAX('dim_store'[monthly_rent_usd]) * DISTINCTCOUNT('dim_date'[year_month]))` en DAX.
+2. **Promedio simple vs. ponderado en profundidad de descuento:** Un `AVERAGE` simple del porcentaje promocional subestimaba el peso monetario de los cupones del `30%–40%` sobre productos caros (`$320–$540`). Usar `DIVIDE([Promo Discount $], [Gross Sales $])` concilió exactamente SQL y DAX en `14.51%`.
+3. **Alcance de alias en `ORDER BY` entre T-SQL y SQLite:** Al validar la Consulta 2 en SQLite, `ORDER BY a.contribution_margin_pct` falló porque ese alias nacía en el `SELECT` externo mientras el `CTE` exponía `cm_pct`. Ajustarlo a `a.cm_pct` dejó la consulta compatible en ambos motores.
+
+---
+
 ## Recomendaciones Operativas
 
 1. **Eliminación de cupones apilados (`PRM-CPN40`) y depuración de catálogo en `3P Marketplace`:** Bloquear combinaciones de códigos con descuento `> 20%` y retirar SKUs de margen ajustado de `CHN-MKT` (`7.95%` MC), redirigiendo tráfico digital hacia **`BOPIS`** (`40.68%` MC) y web propia (`32.93%` MC).
