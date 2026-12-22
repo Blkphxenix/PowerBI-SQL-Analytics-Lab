@@ -2,28 +2,18 @@
 
 > **Language:** **English** | [Español](./README.es.md)
 
-![Power BI](https://img.shields.io/badge/Power%20BI-.pbix%20%7C%20Star%20Schema%20%7C%20DAX-E60012?style=flat&logo=powerbi&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-Star%20Schema%20%7C%20DAX-E60012?style=flat&logo=powerbi&logoColor=white)
 ![SQL](https://img.shields.io/badge/SQL-T--SQL%20%7C%20CTEs%20%7C%20Window%20Functions-336791?style=flat)
 ![Power Query](https://img.shields.io/badge/Power%20Query-M%20ETL-181717?style=flat)
 ![License](https://img.shields.io/badge/license-MIT-E60012?style=flat)
 
-Hands-on **Power BI (`.pbix`), Dimensional Modeling (*Star Schema*), `DAX`, Power Query (`M`), and `T-SQL`** repository built by **Julián E. De La Cruz (`@Blkphxenix`)** while studying Data Analytics & Data Science at **ITLA**.
+Hands-on **Business Intelligence, Dimensional Modeling (*Star Schema*), `DAX`, Power Query (`M`), and `T-SQL`** repository built by **Julián E. De La Cruz (`@Blkphxenix`)** while studying Data Analytics & Data Science at **ITLA**.
 
-This repository separates **completed work you can open and inspect today** (native `.pbix` workbooks, Power BI Desktop screenshots, and reconciled SQL + DAX models) from my **upcoming weekly practice queue**.
+This repository separates **completed models you can inspect and run today** from the **upcoming weekly practice queue**.
 
 ---
 
-## 1. Completed Work
-
-### A. Native Power BI Desktop Workbooks (`.pbix`) — [`pbix-workbooks/`](./pbix-workbooks/)
-
-| Workbook | File | Focus | Key Problem Solved |
-| :--- | :--- | :--- | :--- |
-| **2023 Sales Cleaning in Power Query** | [`01_PowerQuery_Sales_Cleaning_2023.pbix`](./pbix-workbooks/01_PowerQuery_Sales_Cleaning_2023.pbix) | `Power Query (M)` · Data Profiling | Cleaned 493 dirty sales rows (top junk rows, mixed `"1"`/`"No"` payment flags, trailing whitespace) to **100% Valid / 0% Error**. |
-| **Star Schema & Filter Propagation** | [`02_Star_Schema_Relationships_Model.pbix`](./pbix-workbooks/02_Star_Schema_Relationships_Model.pbix) | `Model View` · `1:*` Star Schema | Fixed repeated unfiltered grand totals by aligning key types and enforcing single-direction `1:*` relationships (`RD$ 129,750` reconciled). |
-| **Retail Sales DAX KPI Report** | [`03_Retail_DAX_KPI_Cards_Report.pbix`](./pbix-workbooks/03_Retail_DAX_KPI_Cards_Report.pbix) | `DAX Measures` · Report Design | Replaced implicit column sums with explicit DAX KPIs (`SUM`, `COUNT`, `DISTINCTCOUNT`, `AVERAGE`, `MAX`, `MIN`) across `RD$ 687,800` in retail sales. |
-
-### B. Completed SQL + Star Schema + DAX Case Studies — [`projects/`](./projects/)
+## 1. Completed Case Studies — [`projects/`](./projects/)
 
 | # | Case Study | Domain | Artifacts Included | Key Finding |
 | :-: | :--- | :--- | :--- | :--- |
@@ -31,15 +21,11 @@ This repository separates **completed work you can open and inspect today** (nat
 
 ---
 
-## 2. Dashboard & Model Screenshots
+## 2. Diagnostic Results Preview (Case Study 01)
 
-### Native Power BI Desktop — Star Schema Model & Explicit DAX Report
-![Power BI Desktop Star Schema Model View](./pbix-workbooks/screenshots/02_powerbi_star_schema_model_view.png)
-
-![Power BI Desktop Retail DAX KPI Cards](./pbix-workbooks/screenshots/04_powerbi_retail_dax_kpi_report.png)
-
-### Case Study 01 — Promotional Margin Erosion & Store Operating Profit
 ![Case 01 Promotional Erosion and Channel Margins](./projects/01-omnichannel-retail-margin-star-schema/plots/01_promo_erosion_and_channel_margins.png)
+
+![Case 01 Store Operating Profit Quartiles and Monthly Trend](./projects/01-omnichannel-retail-margin-star-schema/plots/02_store_profit_quartiles_and_monthly_trend.png)
 
 ---
 
@@ -47,7 +33,7 @@ This repository separates **completed work you can open and inspect today** (nat
 
 These remaining 6 SQL + Power BI practice cases are queued on a weekly build schedule (1 case per week) so each model can be reviewed and tested individually:
 
-- [ ] **02 — Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning** *(In Queue)*
+- [ ] **02 — Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning** *(Next in Queue)*
 - [ ] **03 — Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement** *(Planned)*
 - [ ] **04 — Manufacturing Plant OEE, Scrap Variance & Supplier OTIF Scorecard** *(Planned)*
 - [ ] **05 — B2B Telecom ARR Waterfall Bridge, Net Dollar Retention & Cohort Churn** *(Planned)*
@@ -56,10 +42,11 @@ These remaining 6 SQL + Power BI practice cases are queued on a weekly build sch
 
 ---
 
-## How to Open & Reproduce Locally
+## How to Load Any Case into Power BI Desktop
 
-- **For `.pbix` files:** Download any workbook from [`pbix-workbooks/`](./pbix-workbooks/) and open directly in **Power BI Desktop**.
-- **For SQL + DAX case studies:** Load the `dim_*.csv` and `fact_*.csv` tables from `projects/01-.../data/` into Power BI Desktop (or via `powerquery/load_star_schema.pq`), apply the measures in `dax/kpi_measures.dax`, and cross-check every figure against `sql/02_analytical_sql_kpis.sql`.
+1. Load the `dim_*.csv` and `fact_*.csv` tables from `projects/01-.../data/` into **Power BI Desktop** (or paste `powerquery/load_star_schema.pq` into the *Advanced Editor* setting the `SourceFolder` parameter).
+2. Confirm `1:*` single-direction relationships from every `dim_*` table into `fact_*` and mark `dim_date` as the official *Date Table*.
+3. Add the DAX measures from `dax/kpi_measures.dax` and cross-check every KPI against `sql/02_analytical_sql_kpis.sql`.
 
 ---
 
