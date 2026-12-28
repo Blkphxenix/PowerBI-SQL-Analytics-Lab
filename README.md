@@ -18,6 +18,7 @@ This repository contains end-to-end dimensional modeling and analytical SQL exer
 | # | Case Study | Domain | Artifacts Included | Simulated Scenario Takeaway |
 | :-: | :--- | :--- | :--- | :--- |
 | **01** | **[Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.md)** | `Retail & E-Commerce` | `T-SQL DDL & Window Queries` · `6 Star Schema CSVs` · `Power Query .pq` · `DAX .dax` | Simulated `1,080`-line retail model (`34.01%` CM on `$365.5K` net sales): modeled how stacked `30%–40%` promos drive `72.84%` of unit margin erosion and `3P Marketplace` fees compress CM to `7.95%` vs `40.68%` on `BOPIS`. |
+| **02** | **[Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning](./projects/02-commercial-banking-loan-delinquency-sql-bi/README.md)** | `Commercial Banking` | `T-SQL DDL & LAG() Queries` · `5 Snapshot CSVs` · `Power Query .pq` · `DAX .dax` | Simulated `1,224`-snapshot commercial credit model (`$49.72M` EAD across `180` loans): reconciled `11.25%` `PAR 30+`, `6.06%` `PAR 90+`, `$2.21M` IFRS 9 `ECL`, `34.62%` `30-to-60` / `68.42%` `60-to-90+` roll-rates, and `3.94%` risk-adjusted yield (`0.56%` on `Trade & Fleet`). |
 
 > **Active Development:** New SQL + Power BI case studies are added incrementally from [`ROADMAP.md`](./ROADMAP.md) once validated.
 

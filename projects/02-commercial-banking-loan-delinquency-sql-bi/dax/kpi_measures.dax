@@ -1,0 +1,238 @@
+// =============================================================================
+// Project 02: Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL BI
+// File:       dax/kpi_measures.dax
+// Model:      Star Schema (dim_date, dim_branch, dim_borrower_segment,
+//             dim_loan_product -> fact_loan_monthly_snapshots)
+// Setup:      Mark 'dim_date'[full_date] as Official Date Table.
+// =============================================================================
+
+
+// =============================================================================
+// Display Folder: 01. Base Totals
+// =============================================================================
+
+Latest Snapshot DateKey =
+MAX ( 'fact_loan_monthly_snapshots'[date_key] )
+
+Active Loans =
+VAR MaxSnapKey = [Latest Snapshot DateKey]
+RETURN
+    CALCULATE (
+        DISTINCTCOUNT ( 'fact_loan_monthly_snapshots'[loan_id] ),
+        'dim_date'[date_key] = MaxSnapKey
+    )
+
+Total EAD $ =
+VAR MaxSnapKey = [Latest Snapshot DateKey]
+RETURN
+    CALCULATE (
+        SUM ( 'fact_loan_monthly_snapshots'[ead_usd] ),
+        'dim_date'[date_key] = MaxSnapKey
+    )
+
+PAR 30 Balance $ =
+VAR MaxSnapKey = [Latest Snapshot DateKey]
+RETURN
+    CALCULATE (
+        SUM ( 'fact_loan_monthly_snapshots'[ead_usd] ),
+        'dim_date'[date_key] = MaxSnapKey,
+        'fact_loan_monthly_snapshots'[dpd_days] >= 30
+    )
+
+PAR 90 Balance $ =
+VAR MaxSnapKey = [Latest Snapshot DateKey]
+RETURN
+    CALCULATE (
+        SUM ( 'fact_loan_monthly_snapshots'[ead_usd] ),
+        'dim_date'[date_key] = MaxSnapKey,
+        'fact_loan_monthly_snapshots'[dpd_days] >= 90
+    )
+
+Expected Credit Loss $ =
+VAR MaxSnapKey = [Latest Snapshot DateKey]
+RETURN
+    CALCULATE (
+        SUMX (
+            'fact_loan_monthly_snapshots',
+            ROUND (
+                'fact_loan_monthly_snapshots'[ead_usd]
+                    * 'fact_loan_monthly_snapshots'[pd_12m]
+                    * 'fact_loan_monthly_snapshots'[lgd_rate],
+                2
+            )
+        ),
+        'dim_date'[date_key] = MaxSnapKey
+    )
+
+Cumulative Exposure Months $ =
+SUM ( 'fact_loan_monthly_snapshots'[ead_usd] )
+
+Interest Income $ =
+SUM ( 'fact_loan_monthly_snapshots'[monthly_interest_income_usd] )
+
+Funding Cost $ =
+SUM ( 'fact_loan_monthly_snapshots'[monthly_funding_cost_usd] )
+
+ECL Monthly Charge $ =
+SUM ( 'fact_loan_monthly_snapshots'[monthly_ecl_charge_usd] )
+
+Risk-Adjusted Net Income $ =
+SUM ( 'fact_loan_monthly_snapshots'[risk_adjusted_net_income_usd] )
+
+
+// =============================================================================
+// Display Folder: 02. Ratios & Margins
+// =============================================================================
+
+PAR 30 % =
+DIVIDE ( [PAR 30 Balance $], [Total EAD $] )
+
+PAR 90 % =
+DIVIDE ( [PAR 90 Balance $], [Total EAD $] )
+
+ECL Coverage % =
+DIVIDE ( [Expected Credit Loss $], [Total EAD $] )
+
+Gross Portfolio Yield % =
+DIVIDE ( 12 * [Interest Income $], [Cumulative Exposure Months $] )
+
+Risk-Adjusted Yield % =
+DIVIDE ( 12 * [Risk-Adjusted Net Income $], [Cumulative Exposure Months $] )
+
+Roll-Rate 30-to-60 % =
+VAR ObsFrom30 =
+    FILTER (
+        'fact_loan_monthly_snapshots',
+        VAR CurrLoan = 'fact_loan_monthly_snapshots'[loan_id]
+        VAR CurrDate = RELATED ( 'dim_date'[full_date] )
+        VAR PrevMonthEnd = EOMONTH ( CurrDate, -1 )
+        VAR PrevBucket =
+            CALCULATE (
+                MAX ( 'fact_loan_monthly_snapshots'[dpd_bucket] ),
+                REMOVEFILTERS ( 'fact_loan_monthly_snapshots' ),
+                REMOVEFILTERS ( 'dim_date' ),
+                'fact_loan_monthly_snapshots'[loan_id] = CurrLoan,
+                'dim_date'[full_date] = PrevMonthEnd
+            )
+        RETURN
+            PrevBucket = "30 DPD"
+    )
+VAR TotalFrom30 = COUNTROWS ( ObsFrom30 )
+VAR RolledTo60 =
+    COUNTROWS (
+        FILTER ( ObsFrom30, 'fact_loan_monthly_snapshots'[dpd_bucket] = "60 DPD" )
+    )
+RETURN
+    DIVIDE ( RolledTo60, TotalFrom30 )
+
+Roll-Rate 60-to-90+ % =
+VAR ObsFrom60 =
+    FILTER (
+        'fact_loan_monthly_snapshots',
+        VAR CurrLoan = 'fact_loan_monthly_snapshots'[loan_id]
+        VAR CurrDate = RELATED ( 'dim_date'[full_date] )
+        VAR PrevMonthEnd = EOMONTH ( CurrDate, -1 )
+        VAR PrevBucket =
+            CALCULATE (
+                MAX ( 'fact_loan_monthly_snapshots'[dpd_bucket] ),
+                REMOVEFILTERS ( 'fact_loan_monthly_snapshots' ),
+                REMOVEFILTERS ( 'dim_date' ),
+                'fact_loan_monthly_snapshots'[loan_id] = CurrLoan,
+                'dim_date'[full_date] = PrevMonthEnd
+            )
+        RETURN
+            PrevBucket = "60 DPD"
+    )
+VAR TotalFrom60 = COUNTROWS ( ObsFrom60 )
+VAR RolledTo90 =
+    COUNTROWS (
+        FILTER ( ObsFrom60, 'fact_loan_monthly_snapshots'[dpd_bucket] = "90+ Default" )
+    )
+RETURN
+    DIVIDE ( RolledTo90, TotalFrom60 )
+
+
+// =============================================================================
+// Display Folder: 03. Time Intelligence
+// =============================================================================
+
+EAD Prior Month $ =
+CALCULATE (
+    [Total EAD $],
+    DATEADD ( 'dim_date'[full_date], -1, MONTH )
+)
+
+EAD MoM % =
+VAR CurrEAD = [Total EAD $]
+VAR PrevEAD = [EAD Prior Month $]
+RETURN
+    IF (
+        NOT ISBLANK ( CurrEAD ) && NOT ISBLANK ( PrevEAD ),
+        DIVIDE ( CurrEAD - PrevEAD, PrevEAD )
+    )
+
+PAR 30 Prior Month % =
+CALCULATE (
+    [PAR 30 %],
+    DATEADD ( 'dim_date'[full_date], -1, MONTH )
+)
+
+PAR 30 MoM (bps) =
+VAR CurrPAR = [PAR 30 %]
+VAR PrevPAR = [PAR 30 Prior Month %]
+RETURN
+    IF (
+        NOT ISBLANK ( CurrPAR ) && NOT ISBLANK ( PrevPAR ),
+        ( CurrPAR - PrevPAR ) * 10000
+    )
+
+PAR 30 Rolling 3M Avg % =
+VAR LastVisibleDate = MAX ( 'dim_date'[full_date] )
+VAR Window3M =
+    DATESINPERIOD ( 'dim_date'[full_date], LastVisibleDate, -3, MONTH )
+RETURN
+    CALCULATE (
+        AVERAGEX (
+            VALUES ( 'dim_date'[year_month] ),
+            [PAR 30 %]
+        ),
+        Window3M
+    )
+
+ECL Charge YTD $ =
+TOTALYTD ( [ECL Monthly Charge $], 'dim_date'[full_date] )
+
+
+// =============================================================================
+// Display Folder: 04. Variance & Dynamic Formatting
+// =============================================================================
+
+Portfolio EAD Share % =
+DIVIDE (
+    [Total EAD $],
+    CALCULATE ( [Total EAD $], REMOVEFILTERS ( 'dim_borrower_segment' ) )
+)
+
+Allocated Branch Ops Cost $ =
+VAR VisibleMonths = DISTINCTCOUNT ( 'dim_date'[year_month] )
+RETURN
+    SUMX (
+        VALUES ( 'dim_branch'[branch_key] ),
+        CALCULATE ( MAX ( 'dim_branch'[monthly_operating_cost_usd] ) ) * VisibleMonths
+    )
+
+Branch Risk-Adjusted Net Profit $ =
+[Risk-Adjusted Net Income $] - [Allocated Branch Ops Cost $]
+
+PAR 30 Policy Threshold Variance (bps) =
+VAR PolicyLimitPct = 0.0800
+RETURN
+    ( [PAR 30 %] - PolicyLimitPct ) * 10000
+
+Credit Risk Status Color =
+SWITCH (
+    TRUE (),
+    [PAR 90 %] >= 0.0500 || [Branch Risk-Adjusted Net Profit $] < 0, "#DC2626",
+    [PAR 30 %] >= 0.0800, "#D97706",
+    "#0F172A"
+)

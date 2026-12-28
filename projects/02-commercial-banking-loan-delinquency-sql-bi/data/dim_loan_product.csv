@@ -1,0 +1,6 @@
+product_key,product_code,product_name,facility_type,collateral_status,lgd_rate,base_interest_rate,origination_fee_rate
+1,PRD-CREM,Commercial Mortgage Term,Term_Loan,Secured,0.25,0.0875,0.01
+2,PRD-EQPF,Equipment and Fleet Finance,Asset_Backed,Secured,0.32,0.1025,0.0125
+3,PRD-WCRL,Working Capital Term Loan,Term_Loan,Partially_Secured,0.45,0.118,0.015
+4,PRD-REVL,Revolving Credit Line,Revolving,Partially_Secured,0.5,0.129,0.01
+5,PRD-UNSC,Unsecured Bridge Facility,Bridge,Unsecured,0.65,0.152,0.02

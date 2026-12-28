@@ -1,0 +1,11 @@
+prior_bucket_order,prior_dpd_bucket,current_bucket_order,current_dpd_bucket,transition_count,prior_bucket_total_obs,transition_rate_count_pct,prior_ead_usd,transition_rate_ead_pct
+1,Current,1,Current,912,957,95.3,270548396.25,95.88
+1,Current,2,30 DPD,45,957,4.7,11610946.97,4.12
+2,30 DPD,1,Current,20,52,38.46,6018124.9,42.13
+2,30 DPD,2,30 DPD,14,52,26.92,4012549.55,28.09
+2,30 DPD,3,60 DPD,18,52,34.62,4253238.01,29.78
+3,60 DPD,2,30 DPD,1,19,5.26,266000.0,5.53
+3,60 DPD,3,60 DPD,5,19,26.32,1239233.47,25.78
+3,60 DPD,4,90+ Default,13,19,68.42,3301361.67,68.68
+4,90+ Default,3,60 DPD,2,16,12.5,288678.15,10.75
+4,90+ Default,4,90+ Default,14,16,87.5,2396949.0,89.25

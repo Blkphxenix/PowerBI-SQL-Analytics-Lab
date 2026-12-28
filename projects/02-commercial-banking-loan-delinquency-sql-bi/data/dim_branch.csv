@@ -1,0 +1,9 @@
+branch_key,branch_code,branch_name,region,branch_tier,rm_headcount,monthly_operating_cost_usd
+1,BRN-01,SDQ Corporate Tower Hub,Metro,Corporate_Hub,14,11500.0
+2,BRN-02,Piantini Commercial Center,Metro,Commercial_Center,11,9200.0
+3,BRN-03,Naco Mid-Market Desk,Metro,Commercial_Center,9,8400.0
+4,BRN-04,Santiago Cibao Hub,North,Corporate_Hub,12,9800.0
+5,BRN-05,La Vega Agro-Credit Desk,North,Regional_Desk,6,4800.0
+6,BRN-06,Punta Cana Hospitality Center,East,Commercial_Center,8,7400.0
+7,BRN-07,San Pedro Trade Desk,East,Regional_Desk,6,5200.0
+8,BRN-08,Puerto Plata Port Desk,North,Regional_Desk,5,4900.0

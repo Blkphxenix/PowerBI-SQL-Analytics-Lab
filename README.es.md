@@ -18,6 +18,7 @@ Este repositorio reúne ejercicios prácticos de modelado dimensional y SQL anal
 | # | Caso de Estudio | Dominio | Entregables | Resultado del Escenario Simulado |
 | :-: | :--- | :--- | :--- | :--- |
 | **01** | **[Omnichannel Retail Margin, Promo Erosion & Store Performance](./projects/01-omnichannel-retail-margin-star-schema/README.es.md)** | `Retail & E-Commerce` | `T-SQL DDL & Window Queries` · `6 CSVs Star Schema` · `Power Query .pq` · `DAX .dax` | Simulación de `1,080` líneas retail (`34.01%` MC sobre `$365.5K` netos): modela cómo los descuentos apilados del `30%–40%` concentran el `72.84%` de la erosión unitaria y `3P Marketplace` comprime el MC a `7.95%` frente a `40.68%` en `BOPIS`. |
+| **02** | **[Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning](./projects/02-commercial-banking-loan-delinquency-sql-bi/README.es.md)** | `Banca Comercial` | `T-SQL DDL & LAG() Queries` · `5 CSVs Snapshot` · `Power Query .pq` · `DAX .dax` | Simulación de `1,224` instantáneas crediticias (`$49.72M` EAD en `180` préstamos): concilia `11.25%` `PAR 30+`, `6.06%` `PAR 90+`, `$2.21M` de reserva `ECL` NIIF 9, *roll-rates* de `34.62%` (`30-a-60`) y `68.42%` (`60-a-90+`), y `3.94%` de rendimiento ajustado por riesgo (`0.56%` en `Trade & Fleet`). |
 
 > **Desarrollo incremental:** Los próximos casos de práctica se incorporan progresivamente desde [`ROADMAP.md`](./ROADMAP.md) una vez validados.
 

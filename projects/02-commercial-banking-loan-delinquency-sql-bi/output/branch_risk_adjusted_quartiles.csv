@@ -1,0 +1,9 @@
+branch_code,branch_name,region,branch_tier,latest_loans,latest_ead_usd,par_30_pct,par_90_pct,latest_ecl_usd,risk_adjusted_yield_pct,risk_adjusted_net_income_usd,allocated_ops_cost_usd,branch_risk_adj_profit_usd,profit_quartile
+BRN-01,SDQ Corporate Tower Hub,Metro,Corporate_Hub,32,10920273.43,7.02,5.1,392807.59,5.06,327959.13,138000.0,189959.13,1
+BRN-06,Punta Cana Hospitality Center,East,Commercial_Center,25,7223295.16,8.72,2.52,277851.84,4.34,184930.66,88800.0,96130.66,1
+BRN-08,Puerto Plata Port Desk,North,Regional_Desk,23,4365364.73,12.53,0.0,180172.65,4.6,140443.31,58800.0,81643.31,2
+BRN-05,La Vega Agro-Credit Desk,North,Regional_Desk,16,4099568.33,3.98,0.0,111364.78,4.79,129634.23,57600.0,72034.23,2
+BRN-03,Naco Mid-Market Desk,Metro,Commercial_Center,19,4812513.54,18.76,3.68,209762.5,4.59,130394.55,100800.0,29594.55,3
+BRN-02,Piantini Commercial Center,Metro,Commercial_Center,28,7642361.33,11.17,9.51,309874.39,3.46,133772.93,110400.0,23372.93,3
+BRN-04,Santiago Cibao Hub,North,Corporate_Hub,24,7465808.57,6.42,6.42,214021.31,2.97,129301.75,117600.0,11701.75,4
+BRN-07,San Pedro Trade Desk,East,Regional_Desk,13,3189543.51,39.2,27.92,512232.57,-0.84,-15978.92,62400.0,-78378.92,4

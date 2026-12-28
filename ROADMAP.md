@@ -9,7 +9,7 @@ Structured portfolio of **7 end-to-end Business Intelligence & Analytical SQL en
   - **SQL Analytics:** Gross-to-Net margin bridge, promotional cannibalization (`discount_depth` vs. baseline margin), store quartile ranking (`NTILE(4)`), and `LAG()` MoM comps.
   - **Power Query & DAX:** Parameterized `.pq` loader + DAX measures (`Gross Margin %`, `Promo Margin Erosion $`, `Same-Store Sales YoY/MoM %`, `ABC SKU Pareto Share %`).
 
-- [ ] **Project 02 — Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning (`projects/02-commercial-banking-loan-delinquency-sql-bi`)**
+- [x] **Project 02 — Commercial Banking Loan Portfolio, Vintage Roll-Rates & ECL Provisioning (`projects/02-commercial-banking-loan-delinquency-sql-bi`)** *(Completed: 2026-12-28)*
   - **Star Schema:** `dim_date`, `dim_branch`, `dim_borrower_segment`, `dim_loan_product` → `fact_loan_monthly_snapshots`.
   - **SQL Analytics:** Delinquency transition matrix (`Current` → `30 DPD` → `60 DPD` → `90+ Default`) via `LAG(dpd_bucket) OVER (PARTITION BY loan_id ORDER BY snapshot_month)` and vintage default curves.
   - **Power Query & DAX:** `PAR 30 %`, `PAR 90 %`, `Roll-Rate 30-to-60 %`, `Expected Credit Loss (PD × LGD × EAD)`, and risk-adjusted yield measures.

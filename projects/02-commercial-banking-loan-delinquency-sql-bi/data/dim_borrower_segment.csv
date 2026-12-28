@@ -1,0 +1,6 @@
+segment_key,segment_code,segment_name,industry_focus,risk_tier,base_pd_12m
+1,SEG-CORP,Mid-Market Corporate,Manufacturing and Logistics,Prime,0.011
+2,SEG-AGRI,Agribusiness and Export,Agro-Processing,Near_Prime,0.0185
+3,SEG-CRE,Commercial Real Estate,Hospitality and Retail CRE,Standard,0.026
+4,SEG-SME,SME Working Capital,Wholesale and Services,Watchlist,0.046
+5,SEG-TRD,Trade and Fleet Operators,Transport and Distribution,Subprime,0.072
