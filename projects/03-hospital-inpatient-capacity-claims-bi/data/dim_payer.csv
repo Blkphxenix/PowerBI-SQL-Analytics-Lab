@@ -1,0 +1,6 @@
+payer_key,payer_code,payer_name,payer_group,reimbursement_model,contract_rate_multiplier,denial_rate_baseline
+1,PAY-COMM,Commercial PPO Network,Commercial,DRG_Fixed_Plus_Outlier,1.28,0.025
+2,PAY-MCAR,Medicare Traditional FFS,Government_Federal,DRG_Fixed,1.0,0.032
+3,PAY-MADV,Medicare Advantage Plans,Government_Managed,DRG_Fixed,0.93,0.078
+4,PAY-MCAD,Medicaid Managed Care,Government_State,Per_Diem_Capped,0.77,0.095
+5,PAY-SELF,Self-Pay & Uninsured,Self_Pay,Sliding_Fee_Charity,0.42,0.34

@@ -1,0 +1,7 @@
+department_key,department_code,department_name,service_line,staffed_beds,licensed_beds,nurse_to_bed_ratio,daily_bed_overhead_usd
+1,DEPT-MED,General Internal Medicine,Medical,6,7,0.25,420.0
+2,DEPT-CARD,Cardiology & CCU,Cardiac,4,5,0.38,680.0
+3,DEPT-SURG,General & GI Surgery,Surgical,4,4,0.3,590.0
+4,DEPT-ORTH,Orthopedics & Trauma,Surgical,3,4,0.28,540.0
+5,DEPT-PULM,Pulmonology & Respiratory,Medical,4,4,0.33,610.0
+6,DEPT-NEUR,Neurology & Stroke Unit,Neurosciences,2,2,0.35,650.0

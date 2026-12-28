@@ -1,0 +1,6 @@
+return_window_bucket,discharge_count,share_of_discharges_pct,index_stay_cost_usd
+01_0_to_7_Days,7,0.53,76271.56
+02_8_to_15_Days,29,2.2,325849.48
+03_16_to_30_Days,57,4.32,616249.16
+04_Over_30_Days,48,3.64,506240.3
+No_Subsequent_Admission,1179,89.32,12110245.32

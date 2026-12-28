@@ -14,7 +14,7 @@ Structured portfolio of **7 end-to-end Business Intelligence & Analytical SQL en
   - **SQL Analytics:** Delinquency transition matrix (`Current` → `30 DPD` → `60 DPD` → `90+ Default`) via `LAG(dpd_bucket) OVER (PARTITION BY loan_id ORDER BY snapshot_month)` and vintage default curves.
   - **Power Query & DAX:** `PAR 30 %`, `PAR 90 %`, `Roll-Rate 30-to-60 %`, `Expected Credit Loss (PD × LGD × EAD)`, and risk-adjusted yield measures.
 
-- [ ] **Project 03 — Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement (`projects/03-hospital-inpatient-capacity-claims-bi`)**
+- [x] **Project 03 — Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement (`projects/03-hospital-inpatient-capacity-claims-bi`)** *(Completed: 2026-12-28)*
   - **Star Schema:** `dim_date`, `dim_department`, `dim_drg_procedure`, `dim_payer` → `fact_inpatient_admissions`.
   - **SQL Analytics:** Average Length of Stay (`ALOS`) vs. DRG benchmark excess days, 30-day readmission flags (`LEAD` / `DATEDIFF`), and payer reimbursement gap analysis.
   - **Power Query & DAX:** `Bed Occupancy Rate %`, `Excess LOS Cost $`, `30-Day Readmission Rate %`, `Net Reimbursement Ratio %`, and `Cost per Case`.

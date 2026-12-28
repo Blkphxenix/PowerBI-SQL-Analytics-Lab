@@ -1,0 +1,200 @@
+// =============================================================================
+// Project 03: Hospital Inpatient Capacity, Length-of-Stay & Payer Reimbursement
+// File:       dax/kpi_measures.dax
+// Model:      Star Schema (dim_date, dim_department, dim_drg_procedure,
+//             dim_payer -> fact_inpatient_admissions)
+// Setup:      Mark 'dim_date'[full_date] as Official Date Table.
+//             Active relationship:   'dim_date'[date_key] -> [date_key] (discharge)
+//             Inactive relationship: 'dim_date'[date_key] -> [admission_date_key]
+// =============================================================================
+
+
+// =============================================================================
+// Display Folder: 01. Base Totals
+// =============================================================================
+
+Total Discharges =
+COUNTROWS ( 'fact_inpatient_admissions' )
+
+Unique Patients =
+DISTINCTCOUNT ( 'fact_inpatient_admissions'[patient_id] )
+
+Total Admissions (Admission Date) =
+CALCULATE (
+    COUNTROWS ( 'fact_inpatient_admissions' ),
+    USERELATIONSHIP ( 'dim_date'[date_key], 'fact_inpatient_admissions'[admission_date_key] )
+)
+
+Total Inpatient Bed-Days =
+SUM ( 'fact_inpatient_admissions'[actual_los_days] )
+
+Staffed Bed-Days Available =
+SUMX (
+    VALUES ( 'dim_department'[department_key] ),
+    CALCULATE ( MAX ( 'dim_department'[staffed_beds] ) ) * COUNTROWS ( 'dim_date' )
+)
+
+Excess LOS Days =
+SUM ( 'fact_inpatient_admissions'[excess_los_days] )
+
+Excess LOS Cost $ =
+SUM ( 'fact_inpatient_admissions'[excess_los_cost_usd] )
+
+Gross Billed Charges $ =
+SUM ( 'fact_inpatient_admissions'[gross_billed_charges_usd] )
+
+Contractual Allowance $ =
+SUM ( 'fact_inpatient_admissions'[contractual_allowance_usd] )
+
+Denied or Uncollected $ =
+SUM ( 'fact_inpatient_admissions'[denied_or_uncollected_usd] )
+
+Net Reimbursement $ =
+SUM ( 'fact_inpatient_admissions'[net_reimbursement_usd] )
+
+Total Case Cost $ =
+SUM ( 'fact_inpatient_admissions'[total_case_cost_usd] )
+
+Case Contribution Margin $ =
+SUM ( 'fact_inpatient_admissions'[case_contribution_margin_usd] )
+
+30-Day Readmitted Discharges =
+SUMX (
+    'fact_inpatient_admissions',
+    VAR CurrPatient = 'fact_inpatient_admissions'[patient_id]
+    VAR CurrDischDate = 'fact_inpatient_admissions'[discharge_date]
+    VAR NextAdmDate =
+        CALCULATE (
+            MIN ( 'fact_inpatient_admissions'[admission_date] ),
+            REMOVEFILTERS ( 'fact_inpatient_admissions' ),
+            REMOVEFILTERS ( 'dim_date' ),
+            REMOVEFILTERS ( 'dim_department' ),
+            REMOVEFILTERS ( 'dim_drg_procedure' ),
+            REMOVEFILTERS ( 'dim_payer' ),
+            'fact_inpatient_admissions'[patient_id] = CurrPatient,
+            'fact_inpatient_admissions'[admission_date] >= CurrDischDate
+        )
+    VAR DaysDiff =
+        IF ( NOT ISBLANK ( NextAdmDate ), DATEDIFF ( CurrDischDate, NextAdmDate, DAY ) )
+    RETURN
+        IF ( NOT ISBLANK ( DaysDiff ) && DaysDiff >= 0 && DaysDiff <= 30, 1, 0 )
+)
+
+
+// =============================================================================
+// Display Folder: 02. Ratios & Margins
+// =============================================================================
+
+Bed Occupancy Rate % =
+DIVIDE ( [Total Inpatient Bed-Days], [Staffed Bed-Days Available] )
+
+ALOS (Days) =
+DIVIDE ( [Total Inpatient Bed-Days], [Total Discharges] )
+
+Benchmark ALOS (Days) =
+AVERAGE ( 'fact_inpatient_admissions'[benchmark_los_days] )
+
+ALOS Variance (Days) =
+[ALOS (Days)] - [Benchmark ALOS (Days)]
+
+30-Day Readmission Rate % =
+DIVIDE ( [30-Day Readmitted Discharges], [Total Discharges] )
+
+Net Reimbursement Ratio % =
+DIVIDE ( [Net Reimbursement $], [Gross Billed Charges $] )
+
+Cost Coverage Ratio % =
+DIVIDE ( [Net Reimbursement $], [Total Case Cost $] )
+
+Case Contribution Margin % =
+DIVIDE ( [Case Contribution Margin $], [Net Reimbursement $] )
+
+Cost per Case $ =
+DIVIDE ( [Total Case Cost $], [Total Discharges] )
+
+Net Reimbursement per Case $ =
+DIVIDE ( [Net Reimbursement $], [Total Discharges] )
+
+Margin per Case $ =
+DIVIDE ( [Case Contribution Margin $], [Total Discharges] )
+
+Claim Denial Rate % =
+DIVIDE (
+    SUM ( 'fact_inpatient_admissions'[is_denial_flag] ),
+    [Total Discharges]
+)
+
+Case Mix Index (CMI) =
+DIVIDE (
+    SUMX (
+        'fact_inpatient_admissions',
+        RELATED ( 'dim_drg_procedure'[case_mix_weight] )
+    ),
+    [Total Discharges]
+)
+
+
+// =============================================================================
+// Display Folder: 03. Time Intelligence
+// =============================================================================
+
+Margin Prior Month $ =
+CALCULATE (
+    [Case Contribution Margin $],
+    DATEADD ( 'dim_date'[full_date], -1, MONTH )
+)
+
+Margin MoM % =
+VAR CurrMargin = [Case Contribution Margin $]
+VAR PrevMargin = [Margin Prior Month $]
+RETURN
+    IF (
+        NOT ISBLANK ( CurrMargin ) && NOT ISBLANK ( PrevMargin ),
+        DIVIDE ( CurrMargin - PrevMargin, ABS ( PrevMargin ) )
+    )
+
+ALOS Rolling 3M (Days) =
+VAR LastVisibleDate = MAX ( 'dim_date'[full_date] )
+VAR Window3M =
+    DATESINPERIOD ( 'dim_date'[full_date], LastVisibleDate, -3, MONTH )
+RETURN
+    CALCULATE (
+        AVERAGEX (
+            VALUES ( 'dim_date'[year_month] ),
+            [ALOS (Days)]
+        ),
+        Window3M
+    )
+
+Excess LOS Cost YTD $ =
+TOTALYTD ( [Excess LOS Cost $], 'dim_date'[full_date] )
+
+
+// =============================================================================
+// Display Folder: 04. Variance & Dynamic Formatting
+// =============================================================================
+
+Department Discharge Share % =
+DIVIDE (
+    [Total Discharges],
+    CALCULATE ( [Total Discharges], REMOVEFILTERS ( 'dim_department' ) )
+)
+
+Excess LOS Cost Share % =
+DIVIDE (
+    [Excess LOS Cost $],
+    CALCULATE ( [Excess LOS Cost $], REMOVEFILTERS ( 'dim_drg_procedure' ) )
+)
+
+Occupancy Target Variance (pp) =
+VAR TargetOccupancy = 0.8500
+RETURN
+    ( [Bed Occupancy Rate %] - TargetOccupancy ) * 100
+
+Bed Capacity Status Color =
+SWITCH (
+    TRUE (),
+    [Bed Occupancy Rate %] >= 0.9000 || [Case Contribution Margin $] < 0, "#DC2626",
+    [Bed Occupancy Rate %] >= 0.8200 || [30-Day Readmission Rate %] >= 0.1400, "#D97706",
+    "#0F172A"
+)

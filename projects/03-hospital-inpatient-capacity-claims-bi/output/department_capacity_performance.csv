@@ -1,0 +1,7 @@
+department_code,department_name,service_line,staffed_beds,discharges,discharge_share_pct,bed_days_used,available_bed_days,bed_occupancy_rate_pct,actual_alos_days,benchmark_alos_days,excess_los_days,excess_los_cost_usd,readmission_rate_30d_pct,net_reimbursement_usd,cost_per_case_usd,case_contribution_margin_usd,margin_rank
+DEPT-CARD,Cardiology & CCU,Cardiac,4,227,17.2,976,1460,66.85,4.3,3.8,192.4,440964.0,7.93,2627220.66,9973.66,363200.23,1
+DEPT-SURG,General & GI Surgery,Surgical,4,218,16.52,1142,1460,78.22,5.24,4.65,189.9,431523.0,5.96,2907346.89,11996.21,292174.03,2
+DEPT-ORTH,Orthopedics & Trauma,Surgical,3,179,13.56,480,1095,43.84,2.68,2.43,98.0,263788.0,1.68,1558122.73,7167.02,275226.4,3
+DEPT-MED,General Internal Medicine,Medical,6,373,28.26,2105,2190,96.12,5.64,4.72,436.9,800538.0,7.77,3955680.49,10410.95,72396.75,4
+DEPT-NEUR,Neurology & Stroke Unit,Neurosciences,2,112,8.48,623,730,85.34,5.56,4.46,152.5,327749.0,8.93,1386188.72,12029.32,38905.41,5
+DEPT-PULM,Pulmonology & Respiratory,Medical,4,211,15.98,1169,1460,80.07,5.54,4.55,254.8,489344.0,9.48,2218616.79,10626.54,-23582.36,6

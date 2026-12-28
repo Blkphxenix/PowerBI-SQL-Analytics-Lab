@@ -1,0 +1,9 @@
+drg_key,drg_code,drg_description,clinical_category,severity_tier,cms_benchmark_los_days,case_mix_weight,std_daily_direct_cost_usd
+1,DRG-291,Heart Failure & Shock w/ MCC,Cardiac,High_MCC,4.6,1.48,1420.0
+2,DRG-247,Percutaneous CV Proc w/ Drug-Eluting Stent,Cardiac,Moderate_CC,2.5,2.15,2350.0
+3,DRG-193,Simple Pneumonia & Pleurisy w/ MCC,Respiratory,High_MCC,4.3,1.32,1180.0
+4,DRG-189,Pulmonary Edema & Respiratory Failure,Respiratory,High_MCC,4.8,1.41,1390.0
+5,DRG-470,Major Hip & Knee Joint Replacement,Orthopedics,Routine,2.2,1.95,2180.0
+6,DRG-330,Major Small & Large Bowel Proc w/ CC,Surgical,Moderate_CC,5.1,2.42,1760.0
+7,DRG-065,Intracranial Hemorrhage or Cerebral Infarct,Neurosciences,High_MCC,4.4,1.56,1520.0
+8,DRG-871,Septicemia or Severe Sepsis w/o MV >96h,Medicine,High_MCC,5.0,1.88,1490.0

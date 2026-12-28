@@ -1,0 +1,6 @@
+payer_code,payer_name,payer_group,reimbursement_model,discharges,case_mix_share_pct,gross_billed_charges_usd,contractual_allowance_usd,denied_or_uncollected_usd,net_reimbursement_usd,net_reimbursement_ratio_pct,claim_denial_rate_pct,total_case_cost_usd,cost_per_case_usd,reimbursement_per_case_usd,case_contribution_margin_usd,margin_per_case_usd,readmission_rate_30d_pct,payer_margin_quartile
+PAY-COMM,Commercial PPO Network,Commercial,DRG_Fixed_Plus_Outlier,362,27.42,10067873.1,4885240.82,27930.22,5154702.06,51.2,2.21,3659038.15,10107.84,14239.51,1495663.91,4131.67,6.91,1
+PAY-MCAR,Medicare Traditional FFS,Government_Federal,DRG_Fixed,395,29.92,11292265.39,6696848.01,32937.49,4562479.89,40.4,2.53,4105485.72,10393.63,11550.58,456994.17,1156.95,5.57,1
+PAY-MADV,Medicare Advantage Plans,Government_Managed,DRG_Fixed,268,20.3,7516393.47,4596946.22,59291.77,2860155.48,38.05,6.72,2735232.18,10206.09,10672.22,124923.3,466.13,8.96,2
+PAY-MCAD,Medicaid Managed Care,Government_State,Per_Diem_Capped,221,16.74,6416924.99,4482251.97,58962.98,1875710.04,29.23,11.31,2335459.64,10567.69,8487.38,-459749.6,-2080.31,8.14,3
+PAY-SELF,Self-Pay & Uninsured,Self_Pay,Sliding_Fee_Charity,74,5.61,2187907.32,1897395.02,90383.49,200128.81,9.15,29.73,799640.13,10805.95,2704.44,-599511.32,-8101.5,5.41,4

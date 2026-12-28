@@ -1,0 +1,9 @@
+drg_code,drg_description,clinical_category,severity_tier,case_mix_weight,discharges,actual_alos_days,cms_benchmark_los_days,alos_variance_days,excess_los_days,excess_los_cost_usd,excess_cost_pareto_pct,readmission_rate_30d_pct,cost_per_case_usd,reimbursement_per_case_usd,case_contribution_margin_usd
+DRG-291,Heart Failure & Shock w/ MCC,Cardiac,High_MCC,1.48,222,5.5,4.6,0.9,257.0,515226.0,18.71,10.81,11077.14,12076.01,221750.57
+DRG-871,Septicemia or Severe Sepsis w/o MV >96h,Medicine,High_MCC,1.88,182,5.98,5.0,0.98,222.0,434770.0,15.79,6.59,11783.73,12080.56,54023.76
+DRG-193,Simple Pneumonia & Pleurisy w/ MCC,Respiratory,High_MCC,1.32,211,5.09,4.3,0.79,216.7,370129.0,13.44,9.48,8736.76,9106.94,78107.05
+DRG-189,Pulmonary Edema & Respiratory Failure,Respiratory,High_MCC,1.41,144,5.82,4.8,1.02,189.2,369402.0,13.41,8.33,11369.76,11105.73,-38020.46
+DRG-330,Major Small & Large Bowel Proc w/ CC,Surgical,Moderate_CC,2.42,174,5.64,5.1,0.54,148.4,344891.0,12.52,8.05,13161.57,14940.26,309493.07
+DRG-065,Intracranial Hemorrhage or Cerebral Infarct,Neurosciences,High_MCC,1.56,108,5.51,4.4,1.11,147.2,314778.0,11.43,7.41,11858.99,11990.94,14249.98
+DRG-470,Major Hip & Knee Joint Replacement,Orthopedics,Routine,1.95,192,2.47,2.2,0.27,104.0,283510.0,10.29,1.04,6784.31,7948.93,223607.35
+DRG-247,Percutaneous CV Proc w/ Drug-Eluting Stent,Cardiac,Moderate_CC,2.15,87,2.55,2.5,0.05,40.0,121200.0,4.4,1.15,7780.68,9563.54,155109.14
